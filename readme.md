@@ -3,5 +3,5 @@ Even though it is mostly harmless, I do not recommend you running this on an act
 
 # UPDATE LOG
 
-# 11/30/2026
+## 11/30/2026
 * Patched some things
