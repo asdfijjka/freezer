@@ -1,3 +1,4 @@
+using Microsoft.Win32;
 using System;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
@@ -15,9 +16,10 @@ namespace Freezer
             IntPtr handle;
             handle = p.Handle; // Sets the handle to the processes handle
             NtSuspendProcess(handle);
+            p.Dispose();
         }
 
-        static void Main(string[] args) 
+        static void payload()
         {
             Random rand = new Random();
 
@@ -34,6 +36,34 @@ namespace Freezer
                     {
                         try { FreezeProcess(p); } catch { }
                     }
+                }
+            }
+        }
+
+        static void Main(string[] args)
+        {
+            RegistryKey k = Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Freezer\");
+
+            // Reg checking
+            using (k)
+            {
+                // Checks if it meets some conditions and if it meets these conditions, a warning gets displayed
+                // THIS ONLY ACCEPTS DWORD
+                if (k == null || k.GetValue("disablewarn") == null || (int)k.GetValue("disablewarn") != 1)
+                {
+                    // Warning text is a variable to reduce clutter.
+                    string w = $"Hello, {Environment.UserName}. You are about to run a (joke) program titled \"Freezer\". \n\n" +
+                        $"This program finds every process running on this computer and attempts to freeze it. \n\n" +
+                        $"Despite it not being destructive in nature, it could potentially cause data loss if you are not careful enough.\n\nPress OK to continue on.";
+
+                    if (MessageBox.Show(w, $"A warning to {Environment.UserName}", MessageBoxButtons.OKCancel, MessageBoxIcon.Information) == DialogResult.OK)
+                    {
+                        payload();
+                    }
+                }
+                else
+                {
+                    payload();
                 }
             }
         }
