@@ -11,6 +11,7 @@ Compatible with Windows XP all the way to Windows 11 (likely compatible with Win
 
 # Removing the warning
 You can remove the warning by creating a DWORD value (it MUST be a DWORD or else it will NOT work) titled "disablewarn" in HKCU\Software\Freezer\ and setting it to 1.
+If you don't want to, there is a batch file that does it for you.
 
 # UPDATE LOG
 ### 12/02/2026
