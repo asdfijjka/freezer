@@ -1,9 +1,9 @@
-using Microsoft.Win32;
-using System;
-using System.Diagnostics;
-using System.Runtime.InteropServices;
-using System.Threading;
-using System.Windows.Forms;
+using System; // General C# essentials
+using System.Diagnostics; // Import for processes
+using System.Runtime.InteropServices; // Import InteropServices, to make P/Invoking possible.
+using System.Threading; // Threading script, for the simultaneous messages
+using System.Windows.Forms; // Message boxes
+using Microsoft.Win32; // Import to make registry checking possible
 
 namespace Freezer
 {
