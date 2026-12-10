@@ -72,7 +72,14 @@ namespace Freezer
                 }
                 else
                 {
-                    payload(); // If the warning is disabled, go to payload
+                    try
+                    {
+                        payload(); // If the warning is disabled, go to payload
+                    }
+                    catch (Exception x)
+                    {
+                        MessageBox.Show($"Error in Registry Value: {x.Message}", "FATAL ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
                 }
             }
         }
