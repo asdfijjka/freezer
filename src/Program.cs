@@ -25,7 +25,7 @@ namespace Freezer
         // Message Spam + Freezing payload
         static void payload()
         {
-			int freezer_pid = Process.GetCurrentProcess().Id;
+            int freezer_pid = Process.GetCurrentProcess().Id;
             Random rand = new Random();
 
             // Spam 50-128 messages.
