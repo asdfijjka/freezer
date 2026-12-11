@@ -67,14 +67,15 @@ namespace Freezer
 							$"This program finds every process running on this computer and attempts to freeze it. \n\n" +
 							$"Despite it not being destructive in nature, it could potentially cause data loss if you are not careful enough.\n\nPress OK to continue on.";
 
-						// If OK is pressed, go to payload, otherwise exit.
+						// If OK is pressed, continue on with code (which means going to the payload), otherwise exit.
 						if (MessageBox.Show(w, $"A warning to {Environment.UserName}", MessageBoxButtons.OKCancel, MessageBoxIcon.Information) == DialogResult.Cancel) { return; }
 					}
 				}
             }
-			catch (Exception x)
+			catch (Exception x) // Display error message and exit the application
 			{
 				MessageBox.Show($"Error in Registry: {x.Message}", "FATAL ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				return;
 			}
 
 			payload();
