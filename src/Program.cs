@@ -68,14 +68,7 @@ namespace Freezer
 							$"Despite it not being destructive in nature, it could potentially cause data loss if you are not careful enough.\n\nPress OK to continue on.";
 
 						// If OK is pressed, go to payload, otherwise exit.
-						if (MessageBox.Show(w, $"A warning to {Environment.UserName}", MessageBoxButtons.OKCancel, MessageBoxIcon.Information) == DialogResult.OK)
-						{
-							payload();
-						}
-					}
-					else
-					{
-						payload();
+						if (MessageBox.Show(w, $"A warning to {Environment.UserName}", MessageBoxButtons.OKCancel, MessageBoxIcon.Information) == DialogResult.Cancel) { return }
 					}
 				}
             }
@@ -83,6 +76,8 @@ namespace Freezer
 			{
 				MessageBox.Show($"Error in Registry: {x.Message}", "FATAL ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
+
+			payload();
         }
     }
 }
